@@ -1,0 +1,26 @@
+[package]
+name = "eleqtra"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# glow (OpenGL) umjesto wgpu: lakši za 2D sučelje, manje memorije i brže pokretanje
+eframe = { version = "0.37", default-features = false, features = [
+    "glow", "default_fonts", "clipboard", "persistence", "wayland", "x11",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Svakodnevni razvoj: cargo run --release  (brzo kompajliranje)
+[profile.release]
+opt-level = 3
+incremental = true
+
+# Završni .exe za dijeljenje: cargo build --profile dist  (sporo, ali manji i brži program)
+[profile.dist]
+inherits = "release"
+lto = true
+codegen-units = 1
+strip = true
+incremental = false
+panic = "abort"
